@@ -21,7 +21,7 @@ function Gallery() {
       logo=${html`<svg viewBox="0 0 24 24"><rect x="3" y="3" width="8" height="8" rx="2" fill="var(--primary)" /><rect x="13" y="13" width="8" height="8" rx="2" fill="var(--accent)" /></svg>`}
       nav=${html`<${Segmented} label="Places" items=${[{ href: '#parts', label: 'Parts', current: place === 'parts', onClick: go('parts') },
         { href: '#frame', label: 'Frame', current: place === 'frame', onClick: go('frame') }, { href: '#type', label: 'Type', current: place === 'type', onClick: go('type') }]} />`}>
-      <span class="chip"><${Switch} checked=${on} onChange=${(e) => setOn(e.currentTarget.checked)} label="Available" /></span>
+      <span class="status"><${Switch} checked=${on} onChange=${(e) => setOn(e.currentTarget.checked)} label="Available" /></span>
       <${IconButton} icon="bell" label="Notifications" dot />
       <${ThemeToggle} />
       <${Menu} icon="user" label="You" items=${[{ head: 'Sam Example', sub: 'Support, 2 products' }, { sep: true },

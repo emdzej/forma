@@ -35,8 +35,8 @@ kbd { font: 500 11px var(--mono); padding: 1px 5px; border: 1px solid var(--line
 .btn:hover { border-color: var(--rule); background: var(--sunk); }
 .btn:disabled { opacity: .5; cursor: default; }
 .btn.sm { height: 28px; padding: 0 10px; font-size: 12.5px; }
-.btn.primary { background: var(--primary); color: var(--primary-ink); border-color: var(--primary); }
-.btn.primary:hover { background: color-mix(in oklab, var(--primary) 88%, var(--ink)); }
+.btn.primary { background: var(--primary-fill); color: var(--primary-fill-ink); border-color: var(--primary-fill); }
+.btn.primary:hover { background: color-mix(in oklab, var(--primary-fill) 88%, var(--ink)); }
 .btn.danger { color: var(--danger); border-color: color-mix(in oklab, var(--danger) 35%, var(--line)); }
 .btn.danger:hover { background: var(--danger-bg); }
 .btn.quiet { border-color: transparent; background: none; color: var(--muted); }
@@ -175,7 +175,7 @@ dialog.form .field select, dialog.form .field input:not([type=checkbox]):not([ty
 .appbar .name b.plain { letter-spacing: 0; text-transform: none; font-weight: 600; }
 .appbar nav.seg { margin-left: 6px; }
 .appbar .end { margin-left: auto; display: flex; align-items: center; gap: 4px; }
-.appbar .end > .chip { display: inline-flex; align-items: center; gap: 8px; height: 32px; padding: 0 10px; border: 1px solid var(--line); border-radius: var(--r-control); color: var(--muted); margin-right: 4px; }
+.appbar .end > .status { display: inline-flex; align-items: center; gap: 8px; height: 32px; padding: 0 10px; border: 1px solid var(--line); border-radius: var(--r-control); color: var(--muted); margin-right: 4px; }
 
 /* .sidenav: the floating sidebar left of the content, in groups (an h6 eyebrow over a list); the chosen
    one tinted, with a bar at its edge. .collapsed: icons only. */

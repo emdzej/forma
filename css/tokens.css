@@ -8,6 +8,8 @@
      --primary-ink   text on the fill
      --primary-soft  a tint of it behind the selected thing
      --primary-hi    it as text, lines and focus on a surface (lifted in dark, so it reads there)
+     --primary-fill, --primary-fill-ink  what a primary button is filled with: the primary in light,
+                     --primary-hi in dark (a dark brand colour won't stand out on a dark page)
      --accent, --accent-ink
    Set them after this file, on :root or on any element. The neutrals and the status colours carry
    meaning and stay as they are. */
@@ -28,6 +30,7 @@
   /* the brand (an app sets its own) */
   --primary: #2563eb; --primary-ink: #fff; --primary-soft: #e8effd; --primary-hi: #2563eb;
   --accent: #2563eb; --accent-ink: #fff;
+  --primary-fill: var(--primary); --primary-fill-ink: var(--primary-ink);
   /* status: text on its tint */
   --s-open: #be123c; --s-open-bg: #fde8ec; --s-prog: #a35207; --s-prog-bg: #fdf1dc;
   --s-wait: #1d5fd1; --s-wait-bg: #e6effd; --s-done: #047857; --s-done-bg: #e0f5ec;
@@ -47,7 +50,7 @@
     --page: #0a0e1a; --surface: #111727; --sunk: #1a2238;
     --line: #222b42; --rule: #303c5a;
     --ink: #e6ebf3; --muted: #a0acc0; --faint: #7d8ba4;
-    --primary-soft: #182544; --primary-hi: #7aa7ff;
+    --primary-soft: #182544; --primary-hi: #7aa7ff; --primary-fill: var(--primary-hi); --primary-fill-ink: var(--page);
     --s-open: #fb8ba0; --s-open-bg: #3a1622; --s-prog: #f6c768; --s-prog-bg: #352812; --s-wait: #93bbfb; --s-wait-bg: #15284a;
     --s-done: #6ee0b4; --s-done-bg: #0f3226; --s-closed: #a0acc0; --s-closed-bg: #1f2840; --danger: #ff8a9a; --danger-bg: #3d1620;
     --live: #6ee0b4; --live-bg: #0f3226;
@@ -60,7 +63,7 @@
   --page: #0a0e1a; --surface: #111727; --sunk: #1a2238;
   --line: #222b42; --rule: #303c5a;
   --ink: #e6ebf3; --muted: #a0acc0; --faint: #7d8ba4;
-  --primary-soft: #182544; --primary-hi: #7aa7ff;
+  --primary-soft: #182544; --primary-hi: #7aa7ff; --primary-fill: var(--primary-hi); --primary-fill-ink: var(--page);
   --s-open: #fb8ba0; --s-open-bg: #3a1622; --s-prog: #f6c768; --s-prog-bg: #352812; --s-wait: #93bbfb; --s-wait-bg: #15284a;
   --s-done: #6ee0b4; --s-done-bg: #0f3226; --s-closed: #a0acc0; --s-closed-bg: #1f2840; --danger: #ff8a9a; --danger-bg: #3d1620;
   --live: #6ee0b4; --live-bg: #0f3226;

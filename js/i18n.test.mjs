@@ -1,5 +1,5 @@
 // Every t() and tn() in the sources has its words in each catalog, with the same {names} in them:
-//   node i18n.test.mjs <catalog.js>... -- <source.js>...
+//   node i18n.test.mjs [--over <app's kit dir>]... <catalog.js>... -- <source.js>...
 // (a catalog: words('pl', {...}), the English text to its translation). An entry no source uses is
 // reported too (the last catalog's), not failed on.
 import { readFileSync } from 'node:fs';
@@ -7,15 +7,22 @@ import { pathToFileURL } from 'node:url';
 import { register } from 'node:module';
 import { resolve } from 'node:path';
 
-const args = process.argv.slice(2);
+// --over <dir>: an app's own /kit/ files, over the kit's (as forma.Overlay serves them); any number
+const args = [], overs = [];
+for (let a = process.argv.slice(2), i = 0; i < a.length; i++) { if (a[i] === '--over') overs.push(resolve(a[++i]) + '/'); else args.push(a[i]); }
 const cut = args.indexOf('--');
 const catalogs = args.slice(0, cut), sources = args.slice(cut + 1);
 if (cut < 0 || !catalogs.length || !sources.length) { console.error('usage: node i18n.test.mjs <catalog.js>... -- <source.js>...'); process.exit(2); }
 
 // a page's catalog imports /kit/js/i18n.js, as the browser has it: here, from this kit (forma's root)
 const kit = pathToFileURL(resolve(import.meta.dirname, '..') + '/').href;
-register('data:text/javascript,' + encodeURIComponent(`export async function resolve(s, c, next) {
-  return s.startsWith('/kit/') ? { url: ${JSON.stringify(kit)} + s.slice(5), shortCircuit: true } : next(s, c);
+const overURLs = overs.map((d) => pathToFileURL(d).href);
+register('data:text/javascript,' + encodeURIComponent(`import { existsSync } from 'node:fs'; import { fileURLToPath } from 'node:url';
+const overs = ${JSON.stringify(overURLs)};
+export async function resolve(s, c, next) {
+  if (!s.startsWith('/kit/')) return next(s, c);
+  const own = overs.map((o) => o + s.slice(5)).find((u) => existsSync(fileURLToPath(u)));
+  return { url: own || ${JSON.stringify(kit)} + s.slice(5), shortCircuit: true };
 }`));
 globalThis.location = { reload() {} };
 const i18n = await import(pathToFileURL(resolve(import.meta.dirname, 'i18n.js')));
