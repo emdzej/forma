@@ -1,0 +1,26 @@
+name: ci
+on:
+  push:
+    branches: [main]
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: go.mod
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: go vet ./...
+      - run: go test ./...
+      - name: Markdown
+        run: node --test js/md.test.mjs
+      - name: Every word of the kit has its Polish
+        run: node js/i18n.test.mjs js/pl.js -- preact/kit.js
+      - name: The scripts parse
+        run: for f in js/*.js preact/kit.js cmd/forma-gallery/page/*.js; do node --check "$f"; done
