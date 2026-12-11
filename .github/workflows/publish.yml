@@ -1,0 +1,45 @@
+# The npm packages (@emdzej/forma-css, @emdzej/forma-svelte), on a GitHub release (tag vX.Y.Z), through
+# npm's trusted publishing: no token is kept, the OIDC token is exchanged for a short-lived one.
+name: publish
+on:
+  release:
+    types: [published]
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: Dry run (publish nothing)
+        type: boolean
+        default: true
+permissions:
+  contents: read
+  id-token: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: pnpm/action-setup@v6
+      - uses: actions/setup-node@v7
+        with:
+          node-version: lts/*
+          cache: pnpm
+          registry-url: https://registry.npmjs.org
+      - run: npm install -g npm@latest
+      - run: pnpm install --frozen-lockfile
+      # npm versions can't be taken back: the packages and the tag must say the same version
+      - name: The versions agree
+        env:
+          TAG: ${{ github.event.release.tag_name }}
+        run: |
+          css=$(node -p 'require("./package.json").version')
+          svelte=$(node -p 'require("./svelte/package.json").version')
+          [ "$css" = "$svelte" ] || { echo "forma-css $css, forma-svelte $svelte"; exit 1; }
+          [ -z "$TAG" ] || [ "${TAG#v}" = "$css" ] || { echo "tag $TAG, packages $css"; exit 1; }
+      - run: pnpm -r check
+      - run: node js/i18n.test.mjs js/pl.js -- preact/kit.js svelte/src/*.svelte svelte/src/*.ts
+      - name: Publish
+        env:
+          DRY: ${{ github.event.inputs.dry_run == 'true' && '--dry-run' || '' }}
+        run: |
+          pnpm publish --provenance --no-git-checks $DRY
+          pnpm --filter @emdzej/forma-svelte publish --provenance --no-git-checks $DRY
