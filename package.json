@@ -1,6 +1,6 @@
 {
   "name": "@emdzej/forma-css",
-  "version": "0.2.1",
+  "version": "0.2.2",
   "description": "forma: one look for the web apps. Tokens and parts as plain CSS (light and dark, a brand per app), Inter and JetBrains Mono, the framework-free scripts, and a Tailwind CSS 4 layer.",
   "license": "MIT",
   "author": "Michał Jaskólski (https://emdzej.pl)",

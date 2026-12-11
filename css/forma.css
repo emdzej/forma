@@ -157,7 +157,8 @@ dl.facts dt { color: var(--muted); } dl.facts dd { margin: 0; overflow-wrap: any
 .menu > div hr { border: 0; border-top: 1px solid var(--line); margin: 4px -4px; }
 .menu > div .mhead { padding: 6px 10px 4px; font-size: 12px; color: var(--muted); }
 .menu > div .mhead b { display: block; color: var(--ink); font-size: 13px; font-weight: 600; }
-dialog { border: 1px solid var(--line); border-radius: var(--r-dialog); padding: 0; background: var(--surface); color: var(--ink); max-width: min(56rem, calc(100vw - 32px)); box-shadow: var(--shadow-lift); }
+/* margin: auto centres a modal; the browser does it, but a reset (Tailwind's preflight) takes it away */
+dialog { margin: auto; border: 1px solid var(--line); border-radius: var(--r-dialog); padding: 0; background: var(--surface); color: var(--ink); max-width: min(56rem, calc(100vw - 32px)); box-shadow: var(--shadow-lift); }
 dialog[open] { animation: pop .14s ease-out; }
 dialog::backdrop { background: var(--backdrop); }
 dialog .dlg { padding: 20px 22px; }
