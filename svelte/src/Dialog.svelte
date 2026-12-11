@@ -16,6 +16,7 @@
     dismissable = true,
     onclose,
     class: cls = "",
+    bodyClass = "",
     children,
     footer,
     header,
@@ -27,6 +28,8 @@
     dismissable?: boolean;
     onclose?: () => void;
     class?: string;
+    /** More classes on the body: "flush" when it lays out its own sections (no padding). */
+    bodyClass?: string;
     children: Snippet;
     footer?: Snippet;
     /** More in the title bar, before the close (tabs). */
@@ -63,7 +66,7 @@
         {#if dismissable}<IconButton icon="close" label={t("Close")} size="sm" onclick={close} />{/if}
       </div>
     </header>
-    <div class="body">{@render children()}</div>
+    <div class={["body", bodyClass].filter(Boolean).join(" ")}>{@render children()}</div>
     {#if footer}<footer>{@render footer()}</footer>{/if}
   {/if}
 </dialog>

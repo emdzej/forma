@@ -13,7 +13,7 @@ func TestHandler(t *testing.T) {
 	srv := httptest.NewServer(Handler())
 	defer srv.Close()
 	for path, want := range map[string]string{
-		"/kit/css/forma.css": "@import url(tokens.css)", "/kit/css/tokens.css": "--primary-hi",
+		"/kit/css/forma.css": `@import "./tokens.css"`, "/kit/css/tokens.css": "--primary-hi",
 		"/kit/preact/kit.js": "export function AppBar", "/kit/js/theme.js": "data-theme", "/kit/js/i18n.js": "export function words",
 		"/kit/js/md.js": "const MD", "/kit/preact/vendor/preact.js": "", "/kit/fonts/inter-latin-wght-normal.woff2": "",
 	} {

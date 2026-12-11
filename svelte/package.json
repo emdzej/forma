@@ -1,6 +1,6 @@
 {
   "name": "@emdzej/forma-svelte",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "description": "forma's parts for Svelte 5: AppBar, SideNav, Segmented, Button, Dialog, FileDrop and the rest, on forma.css. Source only: the app's Vite compiles them.",
   "license": "MIT",
   "author": "Michał Jaskólski (https://emdzej.pl)",

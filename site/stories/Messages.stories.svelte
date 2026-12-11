@@ -28,7 +28,7 @@
 <Story name="Badges, pills, busy">
   {#snippet template()}
     <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap">
-      <Badge>0.11.1</Badge><Badge href="#">v0.2.0</Badge>
+      <Badge>0.11.1</Badge><Badge href="#">v0.2.0</Badge><Badge tone="accent">New</Badge><Badge tone="ok" mono={false}>Ready</Badge><Badge tone="warn">3 left</Badge><Badge tone="danger">Expired</Badge>
       <Pill tone="ok">Connected</Pill><Pill tone="warn">Waiting</Pill><Pill tone="danger">Failed</Pill><Pill tone="off">Off</Pill><Pill tone="live">Live</Pill>
       <span style="display:inline-flex;gap:6px;align-items:center;color:var(--muted)"><Spinner />Reading the unit...</span>
     </div>

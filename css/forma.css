@@ -5,7 +5,7 @@
    The look: calm, flat, precise. Hairline borders, a near-white or deep-navy page, one action colour,
    little shadow; the content is the data. Controls are rounded 8 px, cards 12 px, dialogs 16 px;
    spacing on a 4 px grid. Inter for the interface, JetBrains Mono for ids, codes and logs. */
-@import url(tokens.css);
+@import "./tokens.css";
 
 [hidden] { display: none !important; }
 * { box-sizing: border-box; }
@@ -82,6 +82,11 @@ select.btn { padding-right: 8px; }
 /* a version, a count: a quiet badge */
 .badge { display: inline-flex; align-items: center; height: 20px; padding: 0 6px; border-radius: 6px; font: 500 11px var(--mono); color: var(--faint); background: var(--sunk); white-space: nowrap; text-decoration: none; }
 a.badge:hover { color: var(--ink); }
+.badge.sans { font-family: var(--sans); }
+.badge.accent { color: var(--primary-hi); background: var(--primary-soft); }
+.badge.ok { color: var(--s-done); background: var(--s-done-bg); }
+.badge.warn { color: var(--s-prog); background: var(--s-prog-bg); }
+.badge.danger { color: var(--danger); background: var(--danger-bg); }
 
 /* a notice: a message in the page (info, warn, danger, ok) */
 .notice { display: flex; gap: 10px; align-items: flex-start; padding: 10px 12px; border-radius: 10px; font-size: 13px; border: 1px solid; margin: 0 0 14px; max-width: 72ch; }
@@ -212,6 +217,7 @@ dialog.sheet.xl { width: min(48rem, calc(100vw - 32px)); } dialog.sheet.full { w
 .sheet > header .end { margin-left: auto; display: flex; align-items: center; gap: 8px; }
 .sheet > header .end .iconbtn { margin: -4px -8px -4px 0; }
 .sheet > .body { flex: 1; min-height: 0; overflow: auto; padding: 16px 20px; }
+.sheet > .body.flush { padding: 0; }
 .sheet > footer { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 8px; padding: 12px 20px; border-top: 1px solid var(--line); background: var(--sunk);
   border-radius: 0 0 var(--r-dialog) var(--r-dialog); }
 .sheet > footer .left { margin-right: auto; }

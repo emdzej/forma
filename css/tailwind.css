@@ -6,7 +6,8 @@
      @import "@emdzej/forma-css/css/forma.css" layer(components);
      @import "@emdzej/forma-css/css/tailwind.css";
 
-   forma.css in the components layer lets a utility win over a part's own value (class="btn w-full").
+   forma.css in the components layer lets a utility win over a part's own value (class="btn w-full"); it
+   brings tokens.css with it. A bare `border` is a hairline in --line, not currentColor (the base layer below).
    Then: bg-page, bg-surface, bg-sunk, border-line, border-rule, text-ink, text-muted, text-faint,
    bg-primary, text-primary-hi, bg-primary-soft, text-accent, text-danger, bg-danger-bg, text-live,
    text-s-open and the other states; font-sans, font-mono; rounded-control, rounded-card, rounded-dialog;
@@ -64,4 +65,11 @@
   --radius-dialog: var(--r-dialog);
   --shadow-card: var(--shadow-card);
   --shadow-lift: var(--shadow-lift);
+}
+
+/* Tailwind's preflight draws a bare `border` in currentColor: forma's hairline instead */
+@layer base {
+  *, ::after, ::before, ::backdrop, ::file-selector-button {
+    border-color: var(--line);
+  }
 }
