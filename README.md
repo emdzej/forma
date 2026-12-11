@@ -1,10 +1,15 @@
 # forma
 
 **One look for the web apps: tokens and parts as plain CSS, and bindings for the frameworks the apps use.**
-ALIAS and Quotum use it today, through its Preact binding. The bimmerz kit's Svelte components are planned to move in
-as a second binding.
+ALIAS and Quotum use it through its Preact binding; the bimmerz tools move onto its Svelte binding.
 
-forma has no build step. A Go app embeds it and serves it, and its pages load the files as they are.
+Every part, in both themes and each app's colour: **[forma.emdzej.pl](https://forma.emdzej.pl)**.
+
+| Package | What |
+|---|---|
+| [`@emdzej/forma-css`](package.json) | The tokens, the parts as CSS, the fonts, the scripts, the icons, a Tailwind CSS 4 layer |
+| [`@emdzej/forma-svelte`](svelte) | The parts for Svelte 5, as source |
+| `github.com/emdzej/forma` | The Go module: the kit embedded and served under `/kit/`, with the Preact binding (no build step) |
 
 ## What's in it
 
@@ -13,7 +18,9 @@ forma has no build step. A Go app embeds it and serves it, and its pages load th
 | Tokens | [`css/tokens.css`](css/tokens.css) | CSS variables for light and dark: the neutrals (`--page`, `--surface`, `--sunk`, `--line`, `--rule`, `--ink`, `--muted`, `--faint`), the brand (`--primary`, `--primary-ink`, `--primary-soft`, `--primary-hi`, `--accent`, `--accent-ink`), the status colours, shadows, radii, the fonts |
 | Parts | [`css/forma.css`](css/forma.css) | Plain classes, no framework: `.appbar` (the floating header), `.sidenav`, `.seg`, `.btn`, `.iconbtn`, `.switch`, `.st` (pills), `.badge`, `.notice`, `.field`, `.card`, `.eyebrow`, `table.grid`, `dl.facts`, `.menu`, `dialog`, `.toast`, `.credit` |
 | Fonts | [`fonts/`](fonts) | Inter and JetBrains Mono, variable, latin and latin-ext; bundled so nothing comes from a CDN |
-| Scripts | [`js/`](js) | Framework-free: `theme.js` (light, dark or auto on `<html>` before the first paint), `i18n.js` (`t()`, `tn()`, the language), `md.js` (Markdown to DOM nodes, never `innerHTML`) |
+| Scripts | [`js/`](js) | Framework-free: `theme.js` (light, dark or auto on `<html>` before the first paint), `i18n.js` (`t()`, `tn()`, the language), `md.js` (Markdown to DOM nodes, never `innerHTML`), `icons.js` (the icons every binding draws) |
+| Tailwind | [`css/tailwind.css`](css/tailwind.css) | The tokens as Tailwind CSS 4's colours, fonts, radii and shadows, and `dark:` keyed to forma's theme |
+| Svelte | [`svelte/src`](svelte/src) | Svelte 5: `AppBar`, `SideNav`, `Segmented`, `Button`, `IconButton`, `Icon`, `Switch`, `Checkbox`, `Field`, `Input`, `Select`, `Textarea`, `FileDrop`, `Card`, `Facts`, `Empty`, `Notice`, `Badge`, `Pill`, `Spinner`, `Popover`, `MenuItem`, `MenuSection`, `Dialog`, `ThemeToggle`, `LangPick`, `Credit`; `toast()`, the theme as state |
 | Preact | [`preact/kit.js`](preact/kit.js) | Preact with htm, and the parts: `AppBar`, `Segmented`, `SideNav` / `NavGroup` / `NavItem`, `Button`, `IconButton`, `Icon`, `Menu`, `Dialog`, `confirm`, `ConfirmTyped`, `Field`, `Check`, `Switch`, `Pill`, `Badge`, `Notice`, `Facts`, `Empty`, `Problem`, `toast`, `ThemeToggle`, `LangPick`, `Credit`; `client()` for JSON APIs, `useLoad`, `useEvery`, `modal` |
 
 ## Use it in a Go app
@@ -41,13 +48,39 @@ mux.Handle(forma.Prefix, forma.Serve(forma.Overlay(mine, forma.FS())))
 import { html, render, AppBar, Segmented, Button, t } from '/kit/preact/kit.js';
 ```
 
+## Use it in a Svelte app
+
+```sh
+pnpm add @emdzej/forma-svelte @emdzej/forma-css
+```
+
+```css
+@import "@emdzej/forma-css/css/forma.css";
+/* with Tailwind CSS 4 instead: */
+@import "tailwindcss";
+@import "@emdzej/forma-css/css/forma.css" layer(components);
+@import "@emdzej/forma-css/css/tailwind.css";
+```
+
+```svelte
+<script lang="ts">
+  import { AppBar, Segmented, Button, ThemeToggle } from "@emdzej/forma-svelte";
+</script>
+```
+
+The site's [Getting started](https://forma.emdzej.pl/?path=/docs/forma-getting-started--docs) has the rest.
+
+## The brand
+
 An app sets its own brand: `--primary` and the colours that go with it, after `forma.css`. The neutrals and the status
 colours stay as they are.
 
-## The gallery
+## The site and the gallery
 
-`go run ./cmd/forma-gallery` serves every part on one page at http://localhost:5196. It shows both themes and any
-primary colour, and apps are checked against it.
+`pnpm install`, then `pnpm storybook` serves the Svelte parts at http://localhost:5198, and `pnpm site` builds
+forma.emdzej.pl into `site/dist` (Storybook, with the Preact gallery at `/preact/`). `go run ./cmd/forma-gallery`
+serves the Preact gallery alone at http://localhost:5196. Both show both themes and the apps' colours, and apps are
+checked against them.
 
 ## The rules
 
@@ -60,7 +93,7 @@ primary colour, and apps are checked against it.
 - **Light and dark are equal.** Use the tokens and never a raw colour.
 - **Keyboard and screen readers.** Every control can be reached with Tab and shows the focus ring. Icon buttons have
   a label, and dialogs close on Escape.
-- **Words in English and Polish.** `node js/i18n.test.mjs js/pl.js -- preact/kit.js` checks that every `t()` has its
+- **Words in English and Polish.** `pnpm words` checks that every `t()` in the Preact and Svelte parts has its
   Polish.
 
 ## License

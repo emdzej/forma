@@ -9,18 +9,25 @@ jobs:
   test:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-go@v5
+      - uses: actions/checkout@v7
+      - uses: actions/setup-go@v7
         with:
           go-version-file: go.mod
-      - uses: actions/setup-node@v4
+      - uses: pnpm/action-setup@v6
+      - uses: actions/setup-node@v7
         with:
-          node-version: 22
+          node-version: lts/*
+          cache: pnpm
       - run: go vet ./...
       - run: go test ./...
       - name: Markdown
         run: node --test js/md.test.mjs
       - name: Every word of the kit has its Polish
-        run: node js/i18n.test.mjs js/pl.js -- preact/kit.js
+        run: node js/i18n.test.mjs js/pl.js -- preact/kit.js svelte/src/*.svelte svelte/src/*.ts
       - name: The scripts parse
         run: for f in js/*.js preact/kit.js cmd/forma-gallery/page/*.js; do node --check "$f"; done
+      - run: pnpm install --frozen-lockfile
+      - name: The Svelte parts and the stories type-check
+        run: pnpm -r check
+      - name: The site builds
+        run: pnpm site

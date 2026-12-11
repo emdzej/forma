@@ -1,0 +1,67 @@
+/* forma for Tailwind CSS 4: the tokens as Tailwind's colours, fonts and radii, and dark: keyed to forma's
+   theme (data-theme on <html>, else the system's). The tokens stay CSS variables, so light and dark, and an
+   app's brand, need no second build. In the app's stylesheet:
+
+     @import "tailwindcss";
+     @import "@emdzej/forma-css/css/forma.css" layer(components);
+     @import "@emdzej/forma-css/css/tailwind.css";
+
+   forma.css in the components layer lets a utility win over a part's own value (class="btn w-full").
+   Then: bg-page, bg-surface, bg-sunk, border-line, border-rule, text-ink, text-muted, text-faint,
+   bg-primary, text-primary-hi, bg-primary-soft, text-accent, text-danger, bg-danger-bg, text-live,
+   text-s-open and the other states; font-sans, font-mono; rounded-control, rounded-card, rounded-dialog;
+   shadow-card, shadow-lift; with Tailwind's opacity (bg-primary/10) on any of them. */
+
+@custom-variant dark {
+  &:where([data-theme="dark"], [data-theme="dark"] *) {
+    @slot;
+  }
+  @media (prefers-color-scheme: dark) {
+    &:where(:root:not([data-theme="light"]), :root:not([data-theme="light"]) *) {
+      @slot;
+    }
+  }
+}
+
+@theme inline {
+  --color-page: var(--page);
+  --color-surface: var(--surface);
+  --color-sunk: var(--sunk);
+  --color-line: var(--line);
+  --color-rule: var(--rule);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-faint: var(--faint);
+
+  --color-primary: var(--primary);
+  --color-primary-ink: var(--primary-ink);
+  --color-primary-soft: var(--primary-soft);
+  --color-primary-hi: var(--primary-hi);
+  --color-primary-fill: var(--primary-fill);
+  --color-primary-fill-ink: var(--primary-fill-ink);
+  --color-accent: var(--accent);
+  --color-accent-ink: var(--accent-ink);
+
+  --color-danger: var(--danger);
+  --color-danger-bg: var(--danger-bg);
+  --color-live: var(--live);
+  --color-live-bg: var(--live-bg);
+  --color-s-open: var(--s-open);
+  --color-s-open-bg: var(--s-open-bg);
+  --color-s-prog: var(--s-prog);
+  --color-s-prog-bg: var(--s-prog-bg);
+  --color-s-wait: var(--s-wait);
+  --color-s-wait-bg: var(--s-wait-bg);
+  --color-s-done: var(--s-done);
+  --color-s-done-bg: var(--s-done-bg);
+  --color-s-closed: var(--s-closed);
+  --color-s-closed-bg: var(--s-closed-bg);
+
+  --font-sans: var(--sans);
+  --font-mono: var(--mono);
+  --radius-control: var(--r-control);
+  --radius-card: var(--r-card);
+  --radius-dialog: var(--r-dialog);
+  --shadow-card: var(--shadow-card);
+  --shadow-lift: var(--shadow-lift);
+}

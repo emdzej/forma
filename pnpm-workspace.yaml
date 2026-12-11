@@ -1,0 +1,12 @@
+packages:
+  - svelte
+  - site
+minimumReleaseAgeExclude:
+  - '@storybook/addon-a11y@11.0.4'
+  - '@storybook/addon-docs@11.0.4'
+  - '@storybook/builder-vite@11.0.5'
+  - '@storybook/svelte-vite@11.0.5'
+  - '@storybook/svelte@11.0.5'
+  - storybook@11.0.5
+allowBuilds:
+  esbuild: true

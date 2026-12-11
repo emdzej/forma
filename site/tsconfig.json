@@ -1,0 +1,5 @@
+{
+  "extends": "../svelte/tsconfig.json",
+  "compilerOptions": { "types": [] },
+  "include": ["vite.config.ts", ".storybook/**/*.ts", ".storybook/**/*.d.ts", "stories/**/*.ts", "stories/**/*.svelte"]
+}

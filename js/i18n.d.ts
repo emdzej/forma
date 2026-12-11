@@ -1,0 +1,10 @@
+export declare const LANGS: [string, string][];
+export declare const app: () => string;
+export declare const lang: () => string;
+export declare const chosen: () => string;
+export declare const locale: () => string;
+export declare function setLang(l: string): void;
+export declare function words(lang: string, dict: Record<string, string | string[]>): void;
+export declare function t(en: string, vars?: Record<string, unknown>): string;
+export declare function tn(n: number, one: string, other: string, vars?: Record<string, unknown>): string;
+export declare const dictionary: (l: string) => Record<string, string | string[]>;

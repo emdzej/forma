@@ -1,0 +1,26 @@
+import { Meta, ColorPalette, ColorItem, Typeset } from "@storybook/addon-docs/blocks";
+
+<Meta title="Foundations/Tokens" />
+
+# Tokens
+
+CSS variables in `css/tokens.css`, the same for every binding. Each swatch is the variable, so the toolbar's theme and brand change them here too.
+
+<ColorPalette>
+  <ColorItem title="The page" subtitle="--page --surface --sunk" colors={{ page: "var(--page)", surface: "var(--surface)", sunk: "var(--sunk)" }} />
+  <ColorItem title="Lines" subtitle="--line --rule" colors={{ line: "var(--line)", rule: "var(--rule)" }} />
+  <ColorItem title="Text" subtitle="--ink --muted --faint" colors={{ ink: "var(--ink)", muted: "var(--muted)", faint: "var(--faint)" }} />
+  <ColorItem title="The brand" subtitle="--primary --primary-hi --primary-soft --accent" colors={{ primary: "var(--primary)", "primary-hi": "var(--primary-hi)", "primary-soft": "var(--primary-soft)", accent: "var(--accent)" }} />
+  <ColorItem title="States" subtitle="--s-open --s-prog --s-wait --s-done --s-closed" colors={{ open: "var(--s-open)", progress: "var(--s-prog)", waiting: "var(--s-wait)", done: "var(--s-done)", closed: "var(--s-closed)" }} />
+  <ColorItem title="Their tints" subtitle="--s-*-bg" colors={{ open: "var(--s-open-bg)", progress: "var(--s-prog-bg)", waiting: "var(--s-wait-bg)", done: "var(--s-done-bg)", closed: "var(--s-closed-bg)" }} />
+  <ColorItem title="Danger and live" subtitle="--danger --danger-bg --live --live-bg" colors={{ danger: "var(--danger)", "danger-bg": "var(--danger-bg)", live: "var(--live)", "live-bg": "var(--live-bg)" }} />
+</ColorPalette>
+
+## Type
+
+<Typeset fontFamily="var(--sans)" fontSizes={[11, 13, 14, 15, 20, 28]} fontWeight={500} sampleText="Connect your navigation computer" />
+<Typeset fontFamily="var(--mono)" fontSizes={[11, 12.5, 13]} fontWeight={400} sampleText="crc a5a829 (flash copy) 0123456789" />
+
+## Shape
+
+Controls are rounded 8 px (`--r-control`), cards 12 px (`--r-card`), dialogs 16 px (`--r-dialog`). Spacing is on a 4 px grid. `--shadow-card` is barely there; `--shadow-lift` is for what floats (menus, dialogs, a tile pointed at).

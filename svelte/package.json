@@ -1,0 +1,32 @@
+{
+  "name": "@emdzej/forma-svelte",
+  "version": "0.2.0",
+  "description": "forma's parts for Svelte 5: AppBar, SideNav, Segmented, Button, Dialog, FileDrop and the rest, on forma.css. Source only: the app's Vite compiles them.",
+  "license": "MIT",
+  "author": "Michał Jaskólski (https://emdzej.pl)",
+  "homepage": "https://forma.emdzej.pl",
+  "repository": { "type": "git", "url": "git+https://github.com/emdzej/forma.git", "directory": "svelte" },
+  "type": "module",
+  "svelte": "./src/index.ts",
+  "types": "./src/index.ts",
+  "exports": {
+    ".": { "types": "./src/index.ts", "svelte": "./src/index.ts", "default": "./src/index.ts" }
+  },
+  "files": ["src", "LICENSE", "README.md"],
+  "sideEffects": ["./src/index.ts", "./src/theme.svelte.ts"],
+  "publishConfig": { "access": "public" },
+  "scripts": {
+    "check": "svelte-check --tsconfig ./tsconfig.json --fail-on-warnings"
+  },
+  "dependencies": {
+    "@emdzej/forma-css": "workspace:^"
+  },
+  "peerDependencies": {
+    "svelte": "^5.60.2"
+  },
+  "devDependencies": {
+    "svelte": "^5.60.2",
+    "svelte-check": "^4.7.9",
+    "typescript": "^6.0.3"
+  }
+}

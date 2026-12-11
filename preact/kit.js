@@ -6,6 +6,7 @@ import { h, render, Fragment } from './vendor/preact.js';
 import { useState, useEffect, useRef, useMemo, useCallback, useLayoutEffect } from './vendor/hooks.js';
 import htm from './vendor/htm.js';
 import { t, lang, locale, chosen, setLang, LANGS, app } from '../js/i18n.js';
+import { ICONS } from '../js/icons.js';
 import '../js/pl.js';
 
 export const html = htm.bind(h);
@@ -248,22 +249,8 @@ export function LangPick({ class: cls = 'theme-pick' }) {
 
 // --- the frame and the small parts (forma.css): icons, the header, the side nav, the credit ---
 
-// ICONS: the kit's line drawings (24 grid, 1.8 stroke; '|' between paths). Icon takes a name or paths.
-export const ICONS = {
-  sun: 'M12 16a4 4 0 1 0 0-8 4 4 0 0 0 0 8|M12 2v2|M12 20v2|M4.9 4.9l1.4 1.4|M17.7 17.7l1.4 1.4|M2 12h2|M20 12h2|M4.9 19.1l1.4-1.4|M17.7 6.3l1.4-1.4',
-  moon: 'M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5',
-  contrast: 'M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18|M12 3v18',
-  help: 'M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18|M12 15.5a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7|M5.6 5.6l3.9 3.9|M14.5 14.5l3.9 3.9|M18.4 5.6l-3.9 3.9|M9.5 14.5l-3.9 3.9',
-  bell: 'M6 8a6 6 0 1 1 12 0c0 7 3 9 3 9H3s3-2 3-9|M10.3 21a1.9 1.9 0 0 0 3.4 0',
-  settings: 'M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6|M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z',
-  menu: 'M4 6h16|M4 12h16|M4 18h16', close: 'M6 6l12 12|M18 6L6 18',
-  collapse: 'M4 4v16|M20 12H9|M13 8l-4 4 4 4', expand: 'M4 4v16|M9 12h11|M16 8l4 4-4 4',
-  info: 'M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18|M12 11v5|M12 8h.01', warn: 'M12 4 2.5 20h19z|M12 10v4|M12 17h.01',
-  check: 'M20 6 9 17l-5-5', x: 'M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18|M15 9l-6 6|M9 9l6 6',
-  down: 'M12 4v12|M6 10l6 6 6-6|M5 20h14', search: 'M10.5 17a6.5 6.5 0 1 0 0-13 6.5 6.5 0 0 0 0 13|M15.5 15.5 20 20',
-  out: 'M15 4h3a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-3|M10 17l5-5-5-5|M15 12H4', user: 'M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8|M4 21v-1a6 6 0 0 1 6-6h4a6 6 0 0 1 6 6v1',
-  more: 'M5 12h.01|M12 12h.01|M19 12h.01', link: 'M14 4h6v6|M20 4l-9 9|M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5',
-};
+// ICONS: the kit's line drawings (js/icons.js, shared by every binding). Icon takes a name or paths.
+export { ICONS };
 export const Icon = ({ d, size: s = 18, ...rest }) => html`<svg width=${s} height=${s} viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
     stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" ...${rest}>${(ICONS[d] || d).split('|').map((p) => html`<path d=${p} />`)}</svg>`;
 

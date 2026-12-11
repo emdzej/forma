@@ -1,0 +1,25 @@
+{
+  "name": "@emdzej/forma-css",
+  "version": "0.2.0",
+  "description": "forma: one look for the web apps. Tokens and parts as plain CSS (light and dark, a brand per app), Inter and JetBrains Mono, the framework-free scripts, and a Tailwind CSS 4 layer.",
+  "license": "MIT",
+  "author": "Michał Jaskólski (https://emdzej.pl)",
+  "homepage": "https://forma.emdzej.pl",
+  "repository": { "type": "git", "url": "git+https://github.com/emdzej/forma.git" },
+  "type": "module",
+  "files": ["css", "fonts", "js", "!js/*.test.mjs", "LICENSE", "NOTICE.md", "README.md"],
+  "exports": {
+    "./css/*": "./css/*",
+    "./fonts/*": "./fonts/*",
+    "./js/*": "./js/*"
+  },
+  "sideEffects": ["./css/*", "./js/pl.js", "./js/theme.js"],
+  "publishConfig": { "access": "public" },
+  "scripts": {
+    "check": "pnpm -r check",
+    "words": "node js/i18n.test.mjs js/pl.js -- preact/kit.js svelte/src/*.svelte svelte/src/*.ts",
+    "storybook": "pnpm --filter forma-site storybook",
+    "site": "pnpm --filter forma-site build"
+  },
+  "packageManager": "pnpm@12.29.0"
+}

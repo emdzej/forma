@@ -1,0 +1,87 @@
+import { Meta } from "@storybook/addon-docs/blocks";
+
+<Meta title="forma/Getting started" />
+
+# Getting started
+
+## Svelte
+
+```sh
+pnpm add @emdzej/forma-svelte @emdzej/forma-css
+```
+
+In `index.html`, name the app: the theme and the language are kept in the browser under it. The kit puts the chosen theme on the page as it loads; this line in `<head>` does it before the first paint, so a page never flashes the other theme:
+
+```html
+<html data-app="navx">
+  <head>
+    <script>try { var t = localStorage.getItem("navx.theme"); if (t === "light" || t === "dark") document.documentElement.setAttribute("data-theme", t); } catch (e) {}</script>
+  </head>
+```
+
+In the app's stylesheet, or its `main.ts`:
+
+```css
+@import "@emdzej/forma-css/css/forma.css";
+
+/* the app's brand, after forma.css */
+:root { --primary: #c41e3a; --primary-hi: light-dark(#c41e3a, #ff8a9a); --primary-soft: light-dark(#fbe9ec, #3a1622); --accent: #c41e3a; }
+```
+
+```svelte
+<script lang="ts">
+  import { AppBar, Segmented, Button, ThemeToggle } from "@emdzej/forma-svelte";
+</script>
+
+<AppBar name="NavX Control" version="0.1.0">
+  {#snippet nav()}<Segmented label="Places" items={places} value="unit" />{/snippet}
+  <ThemeToggle />
+</AppBar>
+```
+
+The parts draw forma.css's classes, so Tailwind isn't needed. An app that uses it gets the tokens as utilities too.
+
+## Tailwind CSS 4
+
+```css
+@import "tailwindcss";
+@import "@emdzej/forma-css/css/forma.css" layer(components);
+@import "@emdzej/forma-css/css/tailwind.css";
+```
+
+Then `bg-page`, `bg-surface`, `bg-sunk`, `border-line`, `text-ink`, `text-muted`, `text-faint`, `bg-primary`, `text-primary-hi`, `bg-primary/10`, `text-danger`, `font-mono`, `rounded-card`, `shadow-lift` and `dark:` all follow forma's theme. forma.css in the components layer lets a utility win over a part's own value.
+
+## Go and Preact
+
+```go
+import "github.com/emdzej/forma"
+
+mux.Handle(forma.Prefix, forma.Handler()) // /kit/...
+```
+
+```html
+<html data-app="myapp">
+<head>
+  <script src="/kit/js/theme.js"></script>
+  <link rel="stylesheet" href="/kit/css/forma.css">
+  <script type="module" src="/app.js"></script>
+</head>
+```
+
+```js
+import { html, render, AppBar, Segmented, Button, t } from "/kit/preact/kit.js";
+```
+
+## The brand
+
+An app sets its primary (the one action colour: buttons, the chosen thing, focus) and its accent (a mark: the logo, an unread dot), and the colours that go with them:
+
+| Token | What it's for |
+|---|---|
+| `--primary` | The fill: a primary button, a switch that's on |
+| `--primary-ink` | Text on the fill |
+| `--primary-soft` | A tint of it behind the chosen thing |
+| `--primary-hi` | It as text, lines and focus on a surface, lifted in dark so it reads there |
+| `--accent`, `--accent-ink` | A mark, and text on it |
+
+The neutrals and the status colours carry meaning and stay as they are.

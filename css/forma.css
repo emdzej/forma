@@ -35,6 +35,7 @@ kbd { font: 500 11px var(--mono); padding: 1px 5px; border: 1px solid var(--line
 .btn:hover { border-color: var(--rule); background: var(--sunk); }
 .btn:disabled { opacity: .5; cursor: default; }
 .btn.sm { height: 28px; padding: 0 10px; font-size: 12.5px; }
+.btn.block { width: 100%; }
 .btn.primary { background: var(--primary-fill); color: var(--primary-fill-ink); border-color: var(--primary-fill); }
 .btn.primary:hover { background: color-mix(in oklab, var(--primary-fill) 88%, var(--ink)); }
 .btn.danger { color: var(--danger); border-color: color-mix(in oklab, var(--danger) 35%, var(--line)); }
@@ -47,7 +48,9 @@ select.btn { padding-right: 8px; }
 /* an icon-only button: always with an aria-label (and a title) */
 .iconbtn { width: 32px; height: 32px; display: inline-grid; place-items: center; border: 0; border-radius: var(--r-control); background: none; color: var(--muted);
   cursor: pointer; position: relative; flex: none; text-decoration: none; transition: background-color .15s, color .15s; }
-.iconbtn:hover, .iconbtn[aria-expanded="true"] { background: var(--sunk); color: var(--ink); }
+.iconbtn:hover, .iconbtn[aria-expanded="true"], .iconbtn.on { background: var(--sunk); color: var(--ink); }
+.iconbtn.sm { width: 28px; height: 28px; }
+.iconbtn:disabled { opacity: .5; cursor: default; }
 .iconbtn .dot { position: absolute; top: 6px; right: 6px; width: 7px; height: 7px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 0 2px var(--surface); }
 
 /* segmented: one of a few, or the app's places (links). The track is sunk, the one chosen raised. */
@@ -96,6 +99,7 @@ legend { font-size: 15px; font-weight: 600; margin-bottom: 4px; padding: 0; }
 .hint { color: var(--muted); margin: 0 0 12px; max-width: 72ch; font-size: 13px; }
 .field { display: grid; gap: 5px; margin-bottom: 14px; max-width: 34rem; align-content: start; }
 .field > span { font-size: 13px; font-weight: 500; }
+.field > .problem { margin: 0; font-size: 12.5px; }
 .field > .hint { font-weight: 400; margin: 0; font-size: 12.5px; color: var(--faint); }
 .field.wide { max-width: none; }
 .field input[type="checkbox"] { width: auto; }
@@ -139,7 +143,7 @@ dl.facts dt { color: var(--muted); } dl.facts dd { margin: 0; overflow-wrap: any
   background: var(--primary-soft); color: var(--primary-hi); }
 
 /* --- menus, dialogs, toasts --- */
-.menu { position: relative; display: inline-flex; }
+.menu { position: relative; display: inline-flex; height: max-content; }
 .menu > div { position: absolute; right: 0; top: calc(100% + 6px); z-index: 40; background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 4px;
   min-width: 13rem; box-shadow: var(--shadow-lift); animation: pop .12s ease-out; }
 .menu > div button, .menu > div a { display: flex; align-items: center; gap: 8px; width: 100%; text-align: left; border: 0; background: none; padding: 7px 10px; border-radius: 6px; cursor: pointer; color: var(--ink); text-decoration: none; font-size: 13px; }
@@ -162,6 +166,86 @@ dialog.form .field select, dialog.form .field input:not([type=checkbox]):not([ty
 @keyframes pop { from { opacity: 0; transform: scale(.97); } }
 .toast { position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%); background: var(--ink); color: var(--surface); padding: 8px 14px; border-radius: 10px; font-size: 13px;
   box-shadow: var(--shadow-lift); z-index: 60; }
+
+/* a notice's parts: its title, the buttons under it, the dismiss */
+.notice > div { flex: 1; min-width: 0; }
+.notice .title { display: block; font-weight: 600; }
+.notice .acts { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+.notice > .x { flex: none; display: inline-grid; place-items: center; margin: -3px -4px -3px 0; padding: 3px; border: 0; border-radius: 6px; background: none; color: inherit; opacity: .6; cursor: pointer; }
+.notice > .x:hover { opacity: 1; }
+
+/* a field on its own (out of a .field), and a small one for toolbars and tables */
+.inp.sm { min-height: 28px; padding: 3px 8px; font-size: 12.5px; }
+.inp.mono { font-family: var(--mono); font-size: 13px; }
+label.check small { display: block; color: var(--faint); font-size: 12px; }
+label.check:has(small) { align-items: flex-start; }
+label.check:has(small) input { margin-top: 3px; }
+
+/* a card picked out of a list (.on), with no padding of its own (.flush) or more (.roomy) */
+button.card { width: 100%; font: inherit; color: inherit; text-align: left; }
+.card.on { border-color: var(--primary-hi); box-shadow: 0 0 0 3px var(--primary-soft); }
+.card.flush { padding: 0; overflow: hidden; }
+.card.roomy { padding: 24px; }
+
+/* a spinner: busy, always with words next to it */
+.spin { animation: spin .8s linear infinite; flex: none; }
+@keyframes spin { to { transform: rotate(360deg); } }
+
+/* a menu's entries with a line under the name, the one you're on, a link out; .left opens it to the
+   right of its button, .pane holds a form or a picker in place of entries */
+.menu > div.left { right: auto; left: 0; }
+.menu > div.pane { padding: 12px; }
+.menu > div :is(a, button):has(.desc) { align-items: flex-start; }
+.menu > div .desc { display: block; color: var(--faint); font-size: 12px; }
+.menu > div [aria-current] { background: var(--sunk); }
+.menu > div .ext { margin-left: auto; color: var(--faint); }
+
+/* dialog.sheet: a title bar (the title, one line of what it's for, the close), a body that scrolls, the
+   buttons in a footer (the main one last). .sm .lg .xl .full: its width */
+dialog.sheet { width: min(36rem, calc(100vw - 32px)); max-height: 88vh; }
+dialog.sheet[open] { display: flex; flex-direction: column; }
+dialog.sheet.sm { width: min(28rem, calc(100vw - 32px)); } dialog.sheet.lg { width: min(42rem, calc(100vw - 32px)); }
+dialog.sheet.xl { width: min(48rem, calc(100vw - 32px)); } dialog.sheet.full { width: min(64rem, calc(100vw - 32px)); max-width: none; }
+.sheet > header { display: flex; align-items: flex-start; gap: 12px; padding: 14px 20px; border-bottom: 1px solid var(--line); }
+.sheet > header h2 { font-size: 15px; margin: 0; }
+.sheet > header p { margin: 2px 0 0; font-size: 12.5px; color: var(--faint); }
+.sheet > header .end { margin-left: auto; display: flex; align-items: center; gap: 8px; }
+.sheet > header .end .iconbtn { margin: -4px -8px -4px 0; }
+.sheet > .body { flex: 1; min-height: 0; overflow: auto; padding: 16px 20px; }
+.sheet > footer { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 8px; padding: 12px 20px; border-top: 1px solid var(--line); background: var(--sunk);
+  border-radius: 0 0 var(--r-dialog) var(--r-dialog); }
+.sheet > footer .left { margin-right: auto; }
+
+/* .drop: the one file picker: a dashed zone to drop a file on or click; once there's one, its name, its
+   size and Replace. .large: a view's empty state */
+.drop { display: flex; align-items: center; gap: 12px; width: 100%; padding: 10px 12px; border: 1px dashed var(--rule); border-radius: var(--r-card); background: var(--surface);
+  color: var(--ink); text-align: left; cursor: pointer; transition: border-color .15s, background-color .15s, box-shadow .15s; }
+.drop:hover { border-color: var(--primary-hi); }
+.drop.over { border-color: var(--primary-hi); background: var(--primary-soft); box-shadow: 0 0 0 4px var(--primary-soft); cursor: copy; }
+.drop.has { border-style: solid; border-color: var(--line); }
+.drop.has:hover { border-color: var(--rule); }
+.drop[aria-disabled="true"] { opacity: .5; cursor: not-allowed; }
+.drop.large { flex-direction: column; justify-content: center; min-height: 14rem; padding: 40px; text-align: center; }
+.drop .ic { display: grid; place-items: center; width: 36px; height: 36px; border-radius: 50%; background: var(--primary-soft); color: var(--primary-hi); flex: none; }
+.drop.has .ic { border-radius: var(--r-control); }
+.drop.large .ic { width: 56px; height: 56px; }
+.drop .txt { flex: 1; min-width: 0; } .drop.large .txt { flex: none; }
+.drop .what { display: block; font-size: 13px; font-weight: 500; }
+.drop.large .what { font-size: 17px; font-weight: 600; }
+.drop .sub { display: block; font-size: 12px; color: var(--muted); }
+.drop .sub b { color: var(--primary-hi); font-weight: 500; }
+.drop .name { display: block; font: 13px var(--mono); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.drop .act { flex: none; font-size: 12px; color: var(--muted); }
+.drop:hover .act { color: var(--primary-hi); }
+.drop .clear { flex: none; display: inline-grid; place-items: center; padding: 4px; border: 0; border-radius: 6px; background: none; color: var(--faint); cursor: pointer; }
+.drop .clear:hover { background: var(--sunk); color: var(--ink); }
+
+/* the appbar's link to the source (an AGPL app's offer of it), and a slim busy line along its foot */
+.appbar .src { display: inline-grid; place-items: center; color: var(--faint); }
+.appbar .src:hover { color: var(--ink); }
+.appbar .busy { position: absolute; left: 12px; right: 12px; bottom: 0; height: 2px; overflow: hidden; border-radius: 1px; pointer-events: none; }
+.appbar .busy::after { content: ""; position: absolute; top: 0; bottom: 0; width: 25%; border-radius: 1px; background: var(--primary-hi); animation: sweep 1.2s ease-in-out infinite; }
+@keyframes sweep { from { left: -25%; } to { left: 100%; } }
 
 /* --- the frame: the header card, the side nav, the credit --- */
 
@@ -189,6 +273,8 @@ dialog.form .field select, dialog.form .field input:not([type=checkbox]):not([ty
 .sidenav li > [aria-current="true"], .sidenav li > [aria-current="page"], .sidenav li > [aria-pressed="true"] { color: var(--primary-hi); background: var(--primary-soft); font-weight: 500; }
 .sidenav li > [aria-current="true"]::before, .sidenav li > [aria-current="page"]::before, .sidenav li > [aria-pressed="true"]::before {
   content: ""; position: absolute; left: -2px; top: 8px; bottom: 8px; width: 3px; border-radius: 2px; background: var(--primary-hi); }
+.sidenav li > button:disabled { opacity: .4; cursor: not-allowed; }
+.sidenav li > button:disabled:hover { background: none; color: var(--muted); }
 .sidenav .lbl { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .sidenav .n { margin-left: auto; font-size: 12px; color: var(--faint); }
 .sidenav [aria-current="true"] .n, .sidenav [aria-pressed="true"] .n { color: inherit; }

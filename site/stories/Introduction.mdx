@@ -1,0 +1,31 @@
+import { Meta } from "@storybook/addon-docs/blocks";
+
+<Meta title="forma/Introduction" />
+
+# forma
+
+One look for the web apps: tokens and parts as plain CSS, and bindings for the frameworks the apps use.
+
+forma is the UI kit of ALIAS, Quotum and the bimmerz tools. The look is calm, flat and precise: hairline borders, a near-white or deep-navy page, one action colour and little shadow. Inter sets the interface, JetBrains Mono the ids, codes and logs.
+
+| Package | What's in it |
+|---|---|
+| `@emdzej/forma-css` | The tokens and the parts as plain CSS (light and dark, a brand per app), the fonts, the framework-free scripts (the theme before the first paint, the words in English and Polish, Markdown), the icons, and a Tailwind CSS 4 layer |
+| `@emdzej/forma-svelte` | The parts for Svelte 5, as source: your app's Vite compiles them |
+| `github.com/emdzej/forma` | The Go module: it embeds the kit and serves it under `/kit/`, with the Preact binding (Preact and htm, no build step) |
+
+This site shows the Svelte parts. The toolbar switches the theme and an app's brand colour; the same parts drawn by the Preact binding are in the [Preact gallery](/preact/).
+
+## The rules
+
+- **Calm, flat, precise.** The content is the data.
+- **One primary button per view:** the thing you came to do. Everything else is plain, quiet or danger.
+- **Plain words.** Say what happened, then what to do. Technical detail goes after the plain sentence, or in a log.
+- **Same thing, same place.** The header is the same in every app: name, version, the places as a segmented control, then status and the icon buttons, with help last.
+- **Light and dark are equal.** Use the tokens and never a raw colour.
+- **Keyboard and screen readers.** Every control can be reached with Tab and shows the focus ring. Icon buttons have a label, and dialogs close on Escape.
+- **Words in English and Polish.** Every word the kit says has its Polish.
+
+The source is on [GitHub](https://github.com/emdzej/forma), under the MIT licence. The fonts are under the SIL Open Font License.
+
+Designed and built in Poland by [Michał Jaskólski](https://emdzej.pl)

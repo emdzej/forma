@@ -1,0 +1,4 @@
+/* the canvas is a page: forma's page colour behind every story, in both themes */
+html, body { background: var(--page); }
+/* in the docs pages too: a story's frame is the page, so a dark story sits on a dark page */
+.docs-story { background: var(--page); }
