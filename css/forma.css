@@ -113,6 +113,13 @@ dialog.form .field textarea[rows="2"] { min-height: 4.2rem; }
 .field select, .field input:not([type="checkbox"]):not([type="radio"]):not([type="color"]), .field textarea, .inp {
   border: 1px solid var(--line); border-radius: var(--r-control); padding: 7px 10px; background-color: var(--surface); transition: border-color .15s, box-shadow .15s; }
 .field select, .field input:not([type="checkbox"]):not([type="radio"]):not([type="color"]), .inp:not(textarea) { min-height: 36px; }
+/* a select draws as the text fields do, on every engine (Safari ignores a native one's padding and height): the
+   browser's own look off, a chevron of ours in --faint, room kept for it */
+.field select, select.inp { appearance: none; -webkit-appearance: none; padding-right: 30px; line-height: 1.4; cursor: pointer;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23687489' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+  background-repeat: no-repeat; background-position: right 10px center; background-size: 14px; }
+.field select:disabled, select.inp:disabled { cursor: default; opacity: 1; }
+.field select[multiple], select.inp[multiple] { background-image: none; padding-right: 10px; }
 .field select:hover, .field input:hover, .field textarea:hover, .inp:hover { border-color: var(--rule); }
 .field select:focus, .field input:focus, .field textarea:focus, .inp:focus { outline: none; border-color: var(--primary-hi); box-shadow: 0 0 0 3px color-mix(in oklab, var(--primary-hi) 22%, transparent); }
 .field :disabled, dialog.form .field :disabled { color: var(--muted); background: var(--sunk); }
